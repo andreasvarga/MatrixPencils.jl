@@ -118,14 +118,18 @@ function polgcdvw(a::Vector{T}, b::Vector{S}; atol::Real = 0, rtol::Real = Base.
        nd == 0 && (switch ? (return [one(R)], b1, a1, zero(R)) : (return [one(R)], a1, b1, zero(R))) 
        # determine [w; -v] from an orthogonal/unitary nullspace basis of dimension 1 
        # of a reduced Sylvester matrix using the last row of Vt from its (partial) SVD 
-       _, sv, Vt = LAPACK.gesvd!('N', 'A', [convmtx(a1,nb1-nd) convmtx(b1,na1-nd)])
+       if R <: BlasFloat
+          # wv = LAPACK.gesvd!('N', 'A', [convmtx(a1,nb1-nd) convmtx(b1,na1-nd)])[3][end,:] 
+          _, sv, Vt = LAPACK.gesvd!('N', 'A', [convmtx(a1,nb1-nd) convmtx(b1,na1-nd)])
+       else
+          _, sv, Vt = svd([convmtx(a1,nb1-nd) convmtx(b1,na1-nd)])
+       end
        k = na1 + nb1 -2*nd - count(x -> x > tol, sv) # expected nullity k = 1
        tol *= 10
        nit += 1
     end 
     k == 1 || error("GCD computation failure: change tolerance if possible")
     wv = Vt[end,:] 
-    # wv = LAPACK.gesvd!('N', 'A', [convmtx(a1,nb1-nd) convmtx(b1,na1-nd)])[3][end,:] 
     eltype(wv) <: Complex && (wv = conj(wv))  
     v = -wv[nb1-nd+1:end]
     w = wv[1:nb1-nd]

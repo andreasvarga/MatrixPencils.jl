@@ -1,5 +1,8 @@
 # Release Notes
 
+# Version 2.0.2
+Make function `polgcdvw` generic. 
+
 # Version 2.0.1
 Fix bugs in function `klf_right_refineut!`. 
 
