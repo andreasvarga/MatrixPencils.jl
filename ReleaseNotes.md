@@ -1,5 +1,8 @@
 # Release Notes
 
+# Version 2.0.3
+Version bump to account for `v0.6` of `GenericSchur.jl` . 
+
 # Version 2.0.2
 Make function `polgcdvw` generic. 
 

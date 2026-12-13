@@ -2163,13 +2163,8 @@ function eigvalsnosort!(M::AbstractMatrix{T}, N::AbstractMatrix{T}; kwargs...) w
    return isreal(ev) ? real(ev) : ev
 end
 function eigvalsnosort!(M::AbstractMatrix{T}, N::AbstractMatrix{T}) where {T}
-   # if T <: Complex 
-   #    ev = schur!(M, N).values
-   # else
-   #    ev = schur!(complex(M), complex(N)).values
-   # end
    size(M,1) == 0 && (return zeros(T,0))
-   ev = schur(M, N).values
+   ev = eigvals(M,N)
    return isreal(ev) ? real(ev) : ev
 end
 
